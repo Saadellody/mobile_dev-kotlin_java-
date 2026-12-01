@@ -27,7 +27,7 @@ public class activity_result extends AppCompatActivity {
                     .setMessage("Vouler vous retourner ?")
                     .setPositiveButton("oui",(dialog,which)->finish())
                     .setNegativeButton("non",(dialog,which)->
-                            Toast.makeText(activity_result.this,"Vous rester sur cette page ",Toast.LENGTH_LONG))
+                            Toast.makeText(activity_result.this,"Vous rester sur cette page ",Toast.LENGTH_LONG).show())
                     .setNeutralButton("Quitter", (dialog, which) -> finishAffinity())
 
                     .setCancelable(false)
