@@ -1,10 +1,13 @@
 package com.example.app1_supmti_2026;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.MediaController;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.VideoView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -32,6 +35,16 @@ public class activity_result extends AppCompatActivity {
 
         liste.setOnItemClickListener((parent, view, position, id) ->
                 Toast.makeText(this, "Vous avez choisi : " + villes[position], Toast.LENGTH_SHORT).show());
+
+        // ----- Video -----
+        VideoView videoView = findViewById(R.id.videoView);
+        Uri uri = Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.video_test);
+        videoView.setVideoURI(uri);
+
+        MediaController controller = new MediaController(this);
+        controller.setAnchorView(videoView);
+        videoView.setMediaController(controller);
+        videoView.start();
     }
 
 }
