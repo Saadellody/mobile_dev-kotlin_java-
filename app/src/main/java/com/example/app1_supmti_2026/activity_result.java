@@ -1,8 +1,8 @@
 package com.example.app1_supmti_2026;
 
-import android.app.AlertDialog;
 import android.os.Bundle;
-import android.widget.Button;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -10,29 +10,28 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class activity_result extends AppCompatActivity {
 
+    String[] villes = {"Casablanca", "Rabat", "Marrakech", "Fès", "Tanger"};
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_result);
 
+        // ----- Name received from MainActivity -----
         TextView t2 = findViewById(R.id.t2);
-        Button b2 = findViewById(R.id.b2);
-
-        String nom = getIntent().getStringExtra("nom"); //for put the varibal ein the edit text.
+        String nom = getIntent().getStringExtra("nom");
         t2.setText(nom);
 
-        b2.setOnClickListener(v -> {
-            new AlertDialog.Builder(activity_result.this)
-                    .setTitle("retour")
-                    .setMessage("Vouler vous retourner ?")
-                    .setPositiveButton("oui",(dialog,which)->finish())
-                    .setNegativeButton("non",(dialog,which)->
-                            Toast.makeText(activity_result.this,"Vous rester sur cette page ",Toast.LENGTH_LONG).show())
-                    .setNeutralButton("Quitter", (dialog, which) -> finishAffinity())
+        // ----- ListView -----
+        ListView liste = findViewById(R.id.liste);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_1,
+                villes);
+        liste.setAdapter(adapter);
 
-                    .setCancelable(false)
-                    .show();
-        });
-
+        liste.setOnItemClickListener((parent, view, position, id) ->
+                Toast.makeText(this, "Vous avez choisi : " + villes[position], Toast.LENGTH_SHORT).show());
     }
+
 }
