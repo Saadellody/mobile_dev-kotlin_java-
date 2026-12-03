@@ -19,22 +19,87 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="200dp"
-        android:layout_margin="30dp"
         android:id="@+id/t2"
         android:text="Deuxieme activite"
         android:gravity="center"
         android:background="@drawable/border"
         android:textSize="25sp"
         android:textColor="#6b94e5"/>
-    <Button
+<!--    <ImageView-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="300dp"-->
+<!--        android:layout_marginHorizontal="62dp"-->
+<!--        android:layout_gravity="center"-->
+<!--        android:id="@+id/img1"-->
+<!--        android:src="@drawable/man"-->
+<!--        android:contentDescription="logo of a man "-->
+<!--        />-->
+
+    <VideoView
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:layout_margin="20dp"
-        android:id="@+id/b2"
-        android:textColor="#4c83ef"
-        android:text="Retour"
-        android:textSize="38sp"
-        app:backgroundTint="#c4d7fc"
-        app:cornerRadius="7dp"
+        android:layout_height="300dp"
+        android:id="@+id/videoView"
+        android:layout_margin="10dp"
         />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Lecteur audio"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#1565C0"
+        android:layout_marginBottom="20dp" />
+    <TextView
+        android:id="@+id/tvEtat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Arrêté"
+        android:textSize="20sp"
+        android:layout_marginBottom="30dp" />
+
+    <Button
+        android:id="@+id/btnPlay"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_margin="8dp"
+        android:text="Play"
+        android:textSize="20sp"
+        app:backgroundTint="#2E7D32"
+        app:cornerRadius="12dp" />
+
+<!--    <Button-->
+<!--        android:id="@+id/btnPause"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="70dp"-->
+<!--        android:layout_margin="8dp"-->
+<!--        android:text="Pause"-->
+<!--        android:textSize="20sp"-->
+<!--        app:backgroundTint="#F9A825"-->
+<!--        app:cornerRadius="12dp" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/btnStop"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="70dp"-->
+<!--        android:layout_margin="8dp"-->
+<!--        android:text="Stop"-->
+<!--        android:textSize="20sp"-->
+<!--        app:backgroundTint="#C62828"-->
+<!--        app:cornerRadius="12dp" />-->
+
+<!--    <Button-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="80dp"-->
+<!--        android:layout_margin="20dp"-->
+<!--        android:id="@+id/b2"-->
+<!--        android:textColor="#4c83ef"-->
+<!--        android:text="Retour"-->
+<!--        android:textSize="38sp"-->
+<!--        app:backgroundTint="#c4d7fc"-->
+<!--        app:cornerRadius="7dp"-->
+<!--        />-->
+    <ListView
+        android:id="@+id/liste"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 </LinearLayout>
